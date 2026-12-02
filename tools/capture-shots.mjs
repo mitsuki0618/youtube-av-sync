@@ -126,7 +126,10 @@ try {
   const c2 = await client(t2.webSocketDebuggerUrl);
   await c2.send('Runtime.enable');
   await c2.send('Page.enable');
-  const stub = `window.__calls=[];window.chrome={tabs:{query:async()=>[{id:1}],sendMessage:async(i,m)=>m.type==='avs:get'?{ok:true,offset:-120,enabled:true,perVideo:true,step:10,engine:'video',status:'引擎：画面延迟 120 ms（声音不动）',videoId:'demo'}:{ok:true,offset:0,enabled:true,step:10,engine:'none',status:'ok',videoId:'demo'}},storage:{local:{get:async()=>({}),set:async()=>{}}},runtime:{}};`;
+  const stubStatus = LANG.toLowerCase().startsWith('zh')
+    ? '引擎：画面延迟 120 ms（声音不动）'
+    : 'Engine: picture delayed 120 ms (sound untouched)';
+  const stub = `window.__calls=[];window.chrome={tabs:{query:async()=>[{id:1}],sendMessage:async(i,m)=>m.type==='avs:get'?{ok:true,offset:-120,enabled:true,perVideo:true,step:10,engine:'video',status:${JSON.stringify(stubStatus)},videoId:'demo'}:{ok:true,offset:0,enabled:true,step:10,engine:'none',status:'',videoId:'demo'}},storage:{local:{get:async()=>({}),set:async()=>{}}},runtime:{}};`;
   await c2.send('Page.addScriptToEvaluateOnNewDocument', { source: stub });
   await c2.send('Emulation.setDeviceMetricsOverride', { width: 900, height: 700, deviceScaleFactor: 3, mobile: false });
   await c2.send('Page.navigate', { url: 'file:///' + join(ROOT, 'popup.html').replace(/\\/g, '/') });

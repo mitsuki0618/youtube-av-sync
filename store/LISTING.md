@@ -135,7 +135,9 @@ For desktop Chrome / Edge.
 | --- | --- | --- |
 | 商店图标 | `store/icon-128.png` | 128×128 |
 | 截图 1–3（中文列表） | `store/screenshot-1-1280x800.png` … `-3-…` | 1280×800 |
-| 截图（英文列表） | `store/screenshot-4-1280x800-en.png` | 1280×800 |
+| 截图（英文列表） | `store/screenshot-4-1280x800-en.png`、`-5-`、`-6-` | 1280×800 |
+| 小型宣传图（英文） | `store/tile-440x280-en.png` | 440×280 |
+| 顶部宣传图（英文） | `store/marquee-1400x560-en.png` | 1400×560 |
 | 小型宣传图 | `store/tile-440x280.png` | 440×280 |
 | 顶部宣传图（可选） | `store/marquee-1400x560.png` | 1400×560 |
 | 上传包 | `dist/youtube-av-sync-1.1.1.zip` | — |
