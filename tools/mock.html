@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>mock youtube</title>
+<style>
+  html, body { margin: 0; background: #0b0d10; color: #ddd; font: 13px system-ui; }
+  #movie_player { position: relative; width: 640px; height: 360px; margin: 24px auto; background: #000; overflow: hidden; }
+  .html5-video-container { position: relative; width: 100%; height: 100%; }
+  video.html5-main-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  #hud { position: fixed; left: 8px; bottom: 8px; font: 11px/1.4 ui-monospace, monospace; color: #7a8797; white-space: pre; }
+</style>
+</head>
+<body>
+<div id="movie_player" class="html5-video-player">
+  <div class="html5-video-container">
+    <video class="html5-main-video" playsinline></video>
+  </div>
+</div>
+<div id="hud">boot…</div>
+<canvas id="src" width="480" height="270" style="display:none"></canvas>
+<script>
+(async function () {
+  const hud = (m) => { document.getElementById('hud').textContent = m; };
+  const cv = document.getElementById('src');
+  const g = cv.getContext('2d');
+  const t0 = performance.now();
+  const BUCKETS = 20;          // 20 个色块，每块 100ms，循环 2s
+  const BUCKET_MS = 100;
+  const bucketCSS = (i) => 'hsl(' + i * 18 + ', 85%, 50%)';
+  window.__BUCKETS = BUCKETS;
+  window.__BUCKET_MS = BUCKET_MS;
+
+  (function paint() {
+    const t = (performance.now() - t0) / 1000;
+    g.fillStyle = '#101820'; g.fillRect(0, 0, cv.width, cv.height);
+    const x = (Math.sin(t * Math.PI) * 0.5 + 0.5) * (cv.width - 80) + 40;
+    g.fillStyle = '#62a8ff'; g.fillRect(x - 30, 130, 60, 44);
+    g.fillStyle = '#ff5c5c'; g.fillRect(x - 30, 190, 60, 8);
+    g.fillStyle = '#e9ecf1'; g.font = '26px ui-monospace, monospace';
+    g.fillText(t.toFixed(2) + 's', 14, 40);
+    // 底部色带：颜色直接编码当前 100ms 时间桶，供自动化测试量测真实延迟
+    const bucket = Math.floor((performance.now() - t0) / BUCKET_MS) % BUCKETS;
+    g.fillStyle = bucketCSS(bucket);
+    g.fillRect(0, cv.height - 60, cv.width, 60);
+    requestAnimationFrame(paint);
+  })();
+
+  /** 采样某个 video 元素底部色带的颜色（用于量测延迟） */
+  window.__sampleStrip = function (el) {
+    const c = document.createElement('canvas');
+    c.width = 8; c.height = 8;
+    const cg = c.getContext('2d');
+    const vw = el.videoWidth || 480, vh = el.videoHeight || 270;
+    cg.drawImage(el, vw / 2 - 4, vh - 32, 8, 8, 0, 0, 8, 8);
+    const d = cg.getImageData(4, 4, 1, 1).data;
+    return [d[0], d[1], d[2]];
+  };
+
+  /** 把采样颜色映射回时间桶编号 */
+  window.__bucketOf = (function () {
+    let refs = null;
+    return function (rgb) {
+      if (!refs) {
+        const c = document.createElement('canvas');
+        c.width = 1; c.height = 1;
+        const cg = c.getContext('2d');
+        refs = [];
+        for (let i = 0; i < BUCKETS; i++) {
+          cg.fillStyle = bucketCSS(i);
+          cg.fillRect(0, 0, 1, 1);
+          const d = cg.getImageData(0, 0, 1, 1).data;
+          refs.push([d[0], d[1], d[2]]);
+        }
+      }
+      let best = 0, bestD = Infinity;
+      for (let i = 0; i < refs.length; i++) {
+        const r = refs[i];
+        const dd = (r[0] - rgb[0]) ** 2 + (r[1] - rgb[1]) ** 2 + (r[2] - rgb[2]) ** 2;
+        if (dd < bestD) { bestD = dd; best = i; }
+      }
+      return best;
+    };
+  })();
+
+  const stream = cv.captureStream(30);
+  try {
+    const ac = new AudioContext();
+    const osc = ac.createOscillator(); osc.type = 'sine'; osc.frequency.value = 440;
+    const gain = ac.createGain(); gain.gain.value = 0.1;
+    const dest = ac.createMediaStreamDestination();
+    osc.connect(gain); gain.connect(dest); osc.start();
+    const at = dest.stream.getAudioTracks()[0];
+    if (at) stream.addTrack(at);
+  } catch (e) { hud('audio fail: ' + e.message); }
+
+  const kinds = ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus', 'video/webm'];
+  const mime = kinds.find((k) => window.MediaRecorder && MediaRecorder.isTypeSupported(k)) || '';
+  let rec;
+  try {
+    rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 1500000 } : {});
+  } catch (e) {
+    window.__genError = String(e); hud('MediaRecorder 不可用: ' + e.message); return;
+  }
+  const chunks = [];
+  rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const blob = new Blob(chunks, { type: (mime || 'video/webm').split(';')[0] });
+    const v = document.querySelector('video.html5-main-video');
+    v.src = URL.createObjectURL(blob);
+    v.loop = true;
+    v.volume = 0.35;
+    v.play().then(() => {
+      window.__ready = true;
+      hud('playing ' + v.videoWidth + 'x' + v.videoHeight + '  blob=' + Math.round(blob.size / 1024) + 'KB');
+    }).catch((err) => { window.__playError = String(err); hud('play fail: ' + err.message); });
+  };
+  hud('recording ' + (mime || 'default'));
+  rec.start();
+  setTimeout(() => rec.stop(), 2500);
+})();
+</script>
+</body>
+</html>

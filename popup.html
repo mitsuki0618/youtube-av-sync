@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="panelTitle">声画同步</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      width: 268px; margin: 0; padding: 10px;
+      background: #14161a; color: #e9ecf1;
+      font: 12px/1.5 "Segoe UI", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      user-select: none;
+    }
+    header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+    header .title { font-weight: 600; flex: 1; }
+    header .badge {
+      font-size: 11px; color: #9aa4b2; background: rgba(255,255,255,.07);
+      border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums;
+    }
+    .value { text-align: center; margin: 2px 0 8px; font-variant-numeric: tabular-nums; }
+    .value b { font-size: 26px; letter-spacing: .5px; }
+    .value i { font-style: normal; color: #9aa4b2; font-size: 11px; margin-left: 3px; }
+    .value .dir { color: #9aa4b2; font-size: 11px; margin-left: 6px; }
+    .value[data-sign="pos"] b { color: #ffd166; }
+    .value[data-sign="neg"] b { color: #62a8ff; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
+    .row.two { grid-template-columns: repeat(3, 1fr); }
+    button {
+      all: unset; text-align: center; cursor: pointer;
+      height: 26px; line-height: 26px; border-radius: 7px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08);
+      font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; padding: 0 4px;
+    }
+    button:hover { background: rgba(255,255,255,.15); }
+    button:active { transform: translateY(.5px); }
+    button[disabled] { opacity: .35; cursor: default; }
+    .lang {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; color: #9aa4b2; margin-bottom: 6px;
+    }
+    .lang select {
+      all: unset; flex: 1; height: 24px; padding: 0 6px; border-radius: 7px;
+      background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.12);
+      color: #e9ecf1; font-size: 11.5px; cursor: pointer;
+    }
+    .status {
+      font-size: 10.5px; color: #9aa4b2; border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 7px; margin-top: 4px; word-break: break-all; line-height: 1.5;
+    }
+    .status.err { color: #ff8f8f; }
+    .tip { font-size: 10px; color: #6b7280; margin-top: 6px; line-height: 1.5; }
+    kbd {
+      font: inherit; background: rgba(255,255,255,.08); border-radius: 4px;
+      padding: 0 3px; border: 1px solid rgba(255,255,255,.08);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="title" data-i18n="panelTitle">声画同步</span>
+    <span class="badge" id="badge">—</span>
+  </header>
+
+  <div class="value" id="value" data-sign="zero">
+    <b id="val">—</b><i id="unit">ms</i><span class="dir" id="dir"></span>
+  </div>
+
+  <div class="row">
+    <button data-nudge="-100">-100</button>
+    <button data-nudge="-10">-10</button>
+    <button data-nudge="10">+10</button>
+    <button data-nudge="100">+100</button>
+  </div>
+  <div class="row two">
+    <button data-set="0" data-i18n="popupReset">归零</button>
+    <button data-act="enable" data-i18n="popupToggle">启用 / 停用</button>
+    <button data-act="show" data-i18n="popupShow">显示面板</button>
+  </div>
+
+  <div class="lang">
+    <span data-i18n="popupLang">界面语言</span>
+    <select id="lang">
+      <option value="auto">Auto</option>
+      <option value="zh">中文</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <div class="status" id="status"></div>
+  <div class="tip">
+    <div data-i18n="popupTip1"></div>
+    <div data-i18n="popupTip2"></div>
+  </div>
+
+  <script src="src/i18n.js"></script>
+  <script src="src/popup.js"></script>
+</body>
+</html>

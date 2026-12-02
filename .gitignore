@@ -1,0 +1,22 @@
+# 构建产物
+dist/
+*.zip
+
+# 商店素材的原始 2x 截图（成品在 store/ 里）
+tools/store/
+
+# 测试产物
+tools/e2e-*.png
+tools/e2e-report.json
+
+# 系统 / 编辑器
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+
+# Python
+__pycache__/
+*.pyc

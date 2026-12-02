@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "YouTube A/V Sync Tuner"
+  },
+  "extDesc": {
+    "message": "Nudge YouTube audio ahead or behind the picture in 10 ms steps, with presets, per-video memory and hotkeys."
+  },
+  "cmdEarlier": {
+    "message": "Audio earlier (picture later)"
+  },
+  "cmdLater": {
+    "message": "Audio later (picture untouched)"
+  },
+  "cmdReset": {
+    "message": "Reset offset"
+  },
+  "cmdToggle": {
+    "message": "Show / hide panel"
+  }
+}

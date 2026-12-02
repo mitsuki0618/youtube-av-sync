@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "YouTube 声画同步微调"
+  },
+  "extDesc": {
+    "message": "手动微调 YouTube 的音画偏移：声音更早或更晚，10ms 级调整，支持预设、按视频记忆与快捷键。"
+  },
+  "cmdEarlier": {
+    "message": "声音更早（画面更晚）"
+  },
+  "cmdLater": {
+    "message": "声音更晚（画面更早）"
+  },
+  "cmdReset": {
+    "message": "偏移归零"
+  },
+  "cmdToggle": {
+    "message": "显示 / 隐藏面板"
+  }
+}
