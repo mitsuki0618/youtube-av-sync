@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube 声画同步微调 · Chrome 扩展</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 56px 20px 80px;
+    background: radial-gradient(1200px 600px at 15% -10%, #1b2735 0%, #0b0d10 62%);
+    color: #e9ecf1;
+    font: 15px/1.7 "Segoe UI", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 32px; margin: 0 0 8px; }
+  .tag { color: #8b95a3; margin-bottom: 30px; }
+  .card {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px; padding: 20px 22px; margin: 22px 0;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  a.btn {
+    display: inline-block; padding: 9px 16px; border-radius: 9px; text-decoration: none;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); color: #e9ecf1;
+  }
+  a.btn:hover { background: rgba(255,255,255,.16); }
+  a.btn.primary { background: #2f6fbf; border-color: #2f6fbf; }
+  ul { padding-left: 20px; color: #cfd6df; }
+  code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; }
+  footer { margin-top: 44px; color: #6b7280; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>YouTube 声画同步微调</h1>
+  <div class="tag">A/V Sync Tuner for YouTube · Chrome 扩展</div>
+
+  <div class="card">
+    有些视频画面先出来、声音后到。这个扩展在播放器右上角加一个面板，
+    让你用 10ms 的步长把音画拖齐，按视频分别记忆，还能用快捷键微调。
+  </div>
+
+  <ul>
+    <li>正偏移：Web Audio 延迟音频，画面不动</li>
+    <li>负偏移：逐帧延迟画面，声音不动</li>
+    <li>中英双语，自动跟随浏览器语言</li>
+    <li>只申请 <code>storage</code>，不联网、不收集数据</li>
+  </ul>
+
+  <div class="links">
+    <a class="btn primary" href="https://github.com/mitsuki0618/youtube-av-sync">GitHub 仓库</a>
+    <a class="btn" href="./privacy.html">隐私政策</a>
+    <a class="btn" href="https://github.com/mitsuki0618/youtube-av-sync/releases">下载 / Releases</a>
+  </div>
+
+  <footer>© 2026 mitsuki0618 · MIT License</footer>
+</main>
+</body>
+</html>

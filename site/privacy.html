@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · YouTube 声画同步微调</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 48px 20px 80px;
+    background: radial-gradient(1200px 600px at 20% -10%, #1b2735 0%, #0b0d10 60%);
+    color: #e9ecf1;
+    font: 15px/1.75 "Segoe UI", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: .3px; }
+  .sub { color: #8b95a3; font-size: 13px; margin-bottom: 34px; }
+  h2 { font-size: 18px; margin: 34px 0 10px; padding-left: 10px; border-left: 3px solid #5aa2ff; }
+  p, li { color: #cfd6df; }
+  strong { color: #fff; }
+  code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  th { color: #8b95a3; font-weight: 500; }
+  .en { margin-top: 56px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); color: #aab3c0; }
+  .en h2 { border-left-color: #ff5c5c; }
+  a { color: #7ab6ff; }
+  footer { margin-top: 46px; color: #6b7280; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>隐私政策</h1>
+  <div class="sub">YouTube 声画同步微调 · YouTube A/V Sync Tuner　|　最后更新：2026-12-03</div>
+
+  <p>本扩展用于在 YouTube 播放器中手动调整音轨与画面的时间偏移。</p>
+
+  <h2>我们收集什么</h2>
+  <p><strong>不收集任何数据。</strong></p>
+  <ul>
+    <li>不收集个人信息、账号信息、浏览记录</li>
+    <li>不收集视频内容、观看记录或页面内容</li>
+    <li>不使用分析工具、广告 SDK 或第三方追踪器</li>
+    <li>不发起任何网络请求</li>
+  </ul>
+
+  <h2>数据保存在哪里</h2>
+  <p>扩展只在本机浏览器的 <code>chrome.storage.local</code> 中保存以下设置：</p>
+  <ul>
+    <li>每个视频的偏移量（毫秒）</li>
+    <li>全局偏移值、步长、界面语言、面板位置、是否启用等偏好</li>
+  </ul>
+  <p>这些数据不会离开你的设备，不会上传到任何服务器。卸载扩展或清除浏览器扩展数据即会删除。</p>
+
+  <h2>权限说明</h2>
+  <table>
+    <tr><th>权限</th><th>用途</th></tr>
+    <tr><td><code>storage</code></td><td>在本机保存上述设置</td></tr>
+  </table>
+  <p>扩展没有申请任何主机权限，也没有网络权限；仅在 <code>youtube.com</code> 页面通过内容脚本注入一个调节面板。</p>
+
+  <h2>远程代码</h2>
+  <p>本扩展不加载、不执行任何远程代码。所有逻辑都随安装包一起分发。</p>
+
+  <h2>第三方</h2>
+  <p>本扩展不与任何第三方共享数据，因为不存在任何数据传输。</p>
+
+  <h2>变更</h2>
+  <p>如本政策有更新，会随扩展版本一起发布，并更新本页面的“最后更新”日期。</p>
+
+  <h2>联系方式</h2>
+  <p>如有疑问，请通过扩展详情页中的开发者邮箱联系，或在 <a href="https://github.com/mitsuki0618/youtube-av-sync/issues">GitHub Issues</a> 留言。</p>
+
+  <section class="en">
+    <h2>Privacy Policy (English)</h2>
+    <p><strong>This extension collects no data.</strong></p>
+    <ul>
+      <li>No personal data, account data or browsing history is collected.</li>
+      <li>No video content, watch history or page content is read or transmitted.</li>
+      <li>No analytics, ad SDKs or third-party trackers.</li>
+      <li>The extension makes no network requests.</li>
+    </ul>
+    <p>Settings (per-video offsets, step size, language, panel position) are stored locally via
+      <code>chrome.storage.local</code> and never leave the device. The only permission requested is
+      <code>storage</code>; there are no host permissions and no remote code.</p>
+    <p>Questions? Open an issue at
+      <a href="https://github.com/mitsuki0618/youtube-av-sync/issues">github.com/mitsuki0618/youtube-av-sync</a>.</p>
+  </section>
+
+  <footer>© 2026 mitsuki0618 · MIT License</footer>
+</main>
+</body>
+</html>
