@@ -1,0 +1,45 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 语法检查
+        run: |
+          for f in background.js popup.html; do :; done
+          for f in src/i18n.js src/ui.js src/content.js src/engine-audio.js src/engine-video.js src/popup.js background.js; do
+            node --check "$f"
+          done
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8')); console.log('manifest ok')"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 打商店上传包
+        run: python tools/build-release.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youtube-av-sync-zip
+          path: dist/*.zip
+          if-no-files-found: error
+
+      - name: 附到 Release（推送 tag 时）
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
