@@ -1,0 +1,42 @@
+【商店发布前必须填/必须做的东西 · 直接粘贴】
+
+════════ 1. 左侧「隐私权规范 / Privacy practices」标签页 ════════
+
+■ 单一用途说明（Single purpose，英文填）
+Align the audio track of a YouTube video with its picture. The extension adds a small offset panel on the YouTube player and delays either the audio or the picture by the chosen number of milliseconds. It does nothing else.
+
+■ 单一用途说明（中文参考）
+把 YouTube 视频的音轨与画面重新对齐。扩展只在播放器上加一个偏移面板，按用户设定的毫秒数延迟音频或延迟画面，不做其它事情。
+
+■ 主机权限理由（Host permission justification）
+The content script runs only on youtube.com and youtube-nocookie.com, which is required to draw the offset panel inside the player and to adjust playback timing on that page. No other sites are accessed, and the extension makes no network requests.
+
+■ storage 权限理由
+Used to remember the user's offsets and preferences (per-video offset in milliseconds, step size, panel position, interface language) locally via chrome.storage.local. The data never leaves the device; there is no analytics and no remote code.
+
+■ 数据使用（Data usage）
+- 是否收集或使用用户数据：否 / No（所有类目都不勾）
+- 是否出售给第三方：否
+- 是否用于与核心功能无关的用途：否
+- 远程代码（Remote code）：否 / No
+- 隐私政策网址：https://mitsuki0618.github.io/youtube-av-sync/privacy.html
+
+■ 页面底部勾选框
+勾上「我确认我的产品符合 Chrome 应用商店开发者计划政策」这类确认框（就是报错第 6 条要的那个）。
+
+════════ 2. 开发者账号「设置 / Settings」════════
+
+■ 联系邮箱（Contact email）
+必须填一个能收信的邮箱并完成验证：
+  设置 → 联系邮箱 → 填邮箱 → 保存 → 打开邮箱点验证链接 → 回控制台刷新看是否显示「已验证」
+注意：这个邮箱会显示在商店条目页上给用户看，建议用专用邮箱（如 xxx.dev@gmail.com），不要用私人主邮箱。
+
+════════ 3. 提交前自检 ════════
+
+□ 隐私权规范三个理由都填了
+□ 数据使用表单全部选「不收集」并勾了政策确认
+□ 联系邮箱已填 + 已验证
+□ 隐私政策网址可访问（需要先开 GitHub Pages：Settings → Pages → Source = GitHub Actions）
+□ 商品详情（名称/说明/类别/图标/截图）已保存草稿
+□ 分发：公开、全部地区、免费
+→ 最后点右上角「提交审核」
