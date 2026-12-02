@@ -139,4 +139,4 @@ For desktop Chrome / Edge.
 | 小型宣传图 | `store/tile-440x280.png` | 440×280 |
 | 顶部宣传图（可选） | `store/marquee-1400x560.png` | 1400×560 |
 | 上传包 | `dist/youtube-av-sync-1.1.1.zip` | — |
-| 隐私政策 | `store/PRIVACY.md`（需放到一个可访问的网址） | — |
+| 隐私政策 | https://mitsuki0618.github.io/youtube-av-sync/privacy.html （源文件 `store/PRIVACY.md` / `site/privacy.html`） | — |

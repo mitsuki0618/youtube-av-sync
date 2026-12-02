@@ -98,6 +98,9 @@ python tools/build-release.py
 
 把最终 URL 填进「隐私政策网址」。
 
+**本项目已经配好**：仓库里的 `site/privacy.html` 由 GitHub Pages 托管。确认 Settings → Pages → Source = **GitHub Actions** 已开启即可，
+隐私政策网址就是 https://mitsuki0618.github.io/youtube-av-sync/privacy.html
+
 ---
 
 ## 6. 分发设置
