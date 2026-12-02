@@ -27,34 +27,29 @@ YouTube 声画同步微调
 
 ### 详细描述（≤16000，纯文本，换行有效）
 ```
-有些 YouTube 视频画面先出来、声音后到，或者反过来。这个扩展让你在播放器右上角直接把两条轨道对齐，不用换播放器，也不用下载视频。
+A/V Sync Tuner 会在 YouTube 播放器上加一个小面板，让你把画面和声音重新对齐。
 
-■ 怎么用
-· 打开任意 YouTube 视频，播放器右上角出现「声画同步」面板
-· 拖动滑块，或点预设（±50 / ±100 / ±200 / ±500），边看边调直到对上
-· 面板上的偏移量以「声音」为准：负数 = 声音更早（画面后移），正数 = 声音更晚（画面不动）
-· 勾选「按视频记忆」，每个视频记住自己的偏移，下次打开自动恢复
+■ 为什么要装
+有些视频本身的音画就不同步；另外用蓝牙耳机、电视或音响时，声音也会比画面晚几十到几百毫秒。与其换播放器，不如直接拖一下滑块把两条轨道对齐。偏移会按视频记住，下次打开同一个视频已经是对好的。
 
-■ 两条引擎，自动切换
-· 正偏移：用 Web Audio 延迟音频，画面完全不动，零画质损失
-· 负偏移：抓取视频画面逐帧延迟后再显示，原视频继续出声，于是声音相对画面就提前了
-· 偏移为 0 时两条路径都归零，不留任何可感知延迟
-
-■ 微调与快捷键
-· 步长可选 5 / 10 / 25 / 50 / 100 ms，也可以直接输入毫秒数
-· Alt + [ / ] 加减一个步长，加 Shift 是十倍；Alt + \ 归零
-· Alt + Shift + , / . / 0 在浏览器任意位置都能用；Alt + Shift + P 显示/隐藏面板
+■ 具体做什么
+· 在播放器右上角加入「声画同步」面板，可以拖动位置、可以收起
+· 偏移以毫秒计，支持 5 / 10 / 25 / 50 / 100 ms 步长，也有 ±50 到 ±500 ms 的预设和精确输入框
+· 负数让声音更早（画面被推后），正数让声音更晚（画面完全不动）
+· 两种播放路径自动切换：声音更晚走 Web Audio 延迟线，声音更早走画面帧缓冲
+· 「按视频记忆」为每个视频单独保存偏移
+· 快捷键：Alt + [ / ] 微调，加 Shift 是十倍，Alt + \ 归零，Alt + Shift + P 显示/隐藏面板
+· 界面有中文和英文，跟随浏览器语言，也可以在 popup 里手动切换
 
 ■ 隐私
-· 只在本机保存偏移设置（chrome.storage.local），不联网、不上传、不统计
-· 不读取网页内容，不注入广告，不修改视频本身
+扩展只申请 storage 权限。偏移和界面偏好保存在本机的 chrome.storage.local，不上传、不统计、无广告、无远程代码；不读取网页内容，也不改动视频文件本身。
 
 ■ 已知限制
-· 负偏移（画面延迟）模式下，画中画显示的是未延迟的原画面
-· 少数受 DRM 保护的内容无法抓取画面，此时只能用正偏移
-· 偏移值是本机设置，不跨设备同步
+· 在「画面延迟」模式下，画中画显示的是未延迟的原画面
+· 受 DRM 保护的内容无法抓帧，这类视频请用正偏移
+· 偏移只存在这台电脑上，不跨设备同步
 
-适用于桌面版 Chrome / Edge。
+适用于桌面版 Chrome 和 Edge。本扩展是独立项目，与 YouTube、Google 无关联，也未获得其认可或赞助。
 ```
 
 ### 单一用途说明（≤1000）
@@ -98,33 +93,29 @@ Nudge YouTube audio ahead or behind the picture in 10 ms steps, with presets, pe
 
 ### Detailed description
 ```
-Some YouTube videos play with the picture ahead of the sound, or the other way round. This extension puts a small panel in the top-right corner of the player so you can line the two up by ear, without switching players or downloading anything.
+A/V Sync Tuner adds a small offset panel to the YouTube player so you can fix videos where the picture and the sound do not line up.
 
-HOW IT WORKS
-· Open any YouTube video — the "声画同步 / A/V Sync" panel appears in the player
-· Drag the slider or hit a preset (±50 / ±100 / ±200 / ±500 ms) and tune until it lines up
-· The number is relative to the audio: negative = audio earlier (picture is held back), positive = audio later (picture untouched)
-· Tick "per-video memory" and each video keeps its own offset
+WHY PEOPLE INSTALL IT
+Some uploads simply ship out of sync, and with Bluetooth headphones, TVs or soundbars the audio also arrives later than the picture. Instead of switching to another player, you drag one slider until the two tracks match. The offset is saved per video, so the next time you open that video it is already corrected.
 
-TWO ENGINES, AUTOMATIC
-· Positive offset: a Web Audio DelayNode delays the audio; the picture is untouched, no quality loss
-· Negative offset: frames are captured and re-emitted with a delay over an overlay while the original element keeps playing sound — so audio ends up ahead of the picture
-· At 0 both paths are bypassed
-
-FINE CONTROL
-· Step size 5 / 10 / 25 / 50 / 100 ms, or type an exact value
-· Alt + [ / ] to nudge, add Shift for 10×, Alt + \ to reset
-· Alt + Shift + , / . / 0 work anywhere in the browser; Alt + Shift + P toggles the panel
+WHAT IT DOES
+· Adds an "A/V Sync" panel to the top-right corner of the player; it can be dragged and collapsed.
+· The offset is measured in milliseconds, adjustable in steps of 5 / 10 / 25 / 50 / 100 ms, with presets from ±50 ms to ±500 ms and an exact input box.
+· A negative value makes the audio earlier (the picture is held back); a positive value makes the audio later (the picture is left untouched).
+· Two playback paths are picked automatically: a Web Audio delay line for "audio later", and a frame buffer for "audio earlier".
+· "Per video" memory keeps a separate offset for every video ID.
+· Keyboard: Alt + [ / ] to nudge, Shift for 10x, Alt + \ to reset, Alt + Shift + P to show or hide the panel.
+· The interface is available in Chinese and English and follows the browser language; it can also be switched in the popup.
 
 PRIVACY
-· Settings stay on your machine (chrome.storage.local). No network requests, no analytics, no data collected.
+The extension requests the storage permission only. Offsets and preferences are stored locally with chrome.storage.local; nothing is transmitted. No analytics, no ads, no remote code. It does not read page content and does not modify the video file.
 
 LIMITATIONS
-· In picture-delay mode, Picture-in-Picture shows the undelayed original
-· Some DRM-protected content cannot be captured; use a positive offset there
-· Offsets are local to this computer
+· In picture-delay mode, Picture-in-Picture shows the undelayed original.
+· Videos protected by DRM cannot be captured; use a positive offset for those.
+· Offsets are stored on this computer only and are not synced between devices.
 
-For desktop Chrome / Edge.
+Works on desktop Chrome and Edge. This extension is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube or Google.
 ```
 
 ---
