@@ -1,4 +1,4 @@
-"""打包 Chrome 应用商店上传包：只含运行必需文件，manifest.json 位于压缩包根部。
+"""打包 Chrome 应用商店上传包：包含运行必需文件和许可文本，manifest.json 位于压缩包根部。
 
 输出：dist/youtube-av-sync-<version>.zip
 """
@@ -10,9 +10,9 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 
-# 需要打进包里的运行时文件（按目录/文件名精确列出，避免把 tools/ 或文档带进去）
+# 按目录和文件名列出运行文件与许可文本，排除开发工具和其他文档。
 INCLUDE_DIRS = ["src", "icons", "_locales"]
-INCLUDE_FILES = ["manifest.json", "background.js", "popup.html"]
+INCLUDE_FILES = ["manifest.json", "background.js", "popup.html", "LICENSE"]
 EXCLUDE_EXT = {".md", ".zip", ".ps1", ".py", ".mjs"}
 
 FIXED_TIME = (2020, 1, 1, 0, 0, 0)

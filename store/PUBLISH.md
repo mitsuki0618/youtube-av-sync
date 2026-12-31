@@ -33,9 +33,9 @@
 
 1. 开发者控制台点 **新增项目 / New item**
 2. 上传 `dist/youtube-av-sync-1.1.1.zip`
-   - 压缩包内 `manifest.json` 必须在根部（这个包已经符合）
-   - 包里没有 `tools/`、`store/`、文档——已确认干净
-3. 上传后会自动校验 manifest，报错就按提示改（当前包已通过本地校验：17 个文件、31.0 KB）
+   - 确认压缩包根目录中有 `manifest.json` 和完整的 `LICENSE`。
+   - 检查包内只包含运行文件和许可文本。
+3. 上传后会自动校验 manifest，报错就按提示改。
 
 如果改了代码，重新打包：
 
@@ -161,10 +161,10 @@ python tools/build-release.py
 
 ## 10. 发布前的最后一件事
 
-`dist/youtube-av-sync-1.1.1.zip` 的 SHA-256：
+打包脚本会输出文件清单、包大小和 SHA-256。确认清单包含 `LICENSE`，并用本次构建的输出核对待上传文件。
+
+加入 `LICENSE` 前的 `dist/youtube-av-sync-1.1.1.zip` 曾记录以下 SHA-256，仅供核对旧包。
 
 ```
 3d11bf202e6926973f429208d944dadef2b7c3173b05c39d64b6bcaa83d99e02
 ```
-
-每次重新打包都会变（代码改动导致）。上传后可以在控制台核对包大小，确认传的是最新版本。

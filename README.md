@@ -3,7 +3,7 @@
 **English** · **[简体中文](#简体中文)**
 
 ![version](https://img.shields.io/badge/version-1.1.1-blue)
-![license](https://img.shields.io/badge/license-MIT-green)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 ![platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Edge-lightgrey)
 ![permissions](https://img.shields.io/badge/permissions-storage%20only-brightgreen)
 
@@ -129,10 +129,10 @@ YouTube 上有些视频**画面先出来、声音后到**（也有人反过来�
 python tools/build-release.py      # -> dist/youtube-av-sync-<version>.zip
 ```
 
-Bump `version` in `manifest.json` first when preparing a release. The zip has `manifest.json`
-at its root and contains only runtime files (`src/`, `icons/`, `_locales/`, `popup.html`,
-`background.js`) — it is the exact artifact accepted by the Chrome Web Store.
-打新版本前先改 `manifest.json` 里的 `version`；zip 里只有运行必需文件，可直接上传商店。
+Bump `version` in `manifest.json` before preparing a release. The ZIP includes the runtime
+files and the full license, with `manifest.json` and `LICENSE` at its root.
+
+打包新版本前先更新 `manifest.json` 中的 `version`。ZIP 包含运行文件和完整许可文本，`manifest.json` 和 `LICENSE` 均位于根目录。
 
 ## Test · 测试
 
@@ -169,7 +169,7 @@ tools/                 e2e harness, asset generators, packaging script
 
 ## License
 
-MIT © 2026 mitsuki0618
+[MITNC-1.1](LICENSE) (MIT + No Capture License) · © 2026 mitsuki0618
 
 Not affiliated with, endorsed by, or sponsored by YouTube or Google.
 与 YouTube、Google 无关联，也未获得其认可或赞助。
