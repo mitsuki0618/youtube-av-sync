@@ -3,7 +3,7 @@
 **English** · **[简体中文](#简体中文)**
 
 ![version](https://img.shields.io/badge/version-1.1.1-blue)
-[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 ![platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Edge-lightgrey)
 ![permissions](https://img.shields.io/badge/permissions-storage%20only-brightgreen)
 
@@ -169,7 +169,7 @@ tools/                 e2e harness, asset generators, packaging script
 
 ## License
 
-[MITNC-1.1](LICENSE) (MIT + No Capture License) · © 2026 mitsuki0618
+[MITNC-1.0](LICENSE) (MIT + NO CLAUDE License) · © 2026 mitsuki0618
 
 Not affiliated with, endorsed by, or sponsored by YouTube or Google.
 与 YouTube、Google 无关联，也未获得其认可或赞助。
